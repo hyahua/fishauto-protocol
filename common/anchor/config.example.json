@@ -1,0 +1,40 @@
+{
+  "uin": "你的QQ号",
+  "passwordMd5": "密码的MD5（32位小写hex）。不想算就先用环境变量 ANCHOR_PASSWORD 跑一次",
+  "httpPort": 3000,
+  "mediaMaxMB": 50,
+  "_说明媒体": "自动下载媒体的大小上限（MB）。超过就只记名字和大小，不下原文件 —— 群里有人发几百兆视频时，不拖慢别的消息、也不吃盘。填 0 = 不限。真要看原文件，get_file 还能按需拿",
+  "asr": {
+    "script": "",
+    "modelDir": "",
+    "_说明": "语音转文字。别人发语音条，锚把它转成字。两档，配哪个用哪个：command = 自定义命令，{wav} 会被换成音频路径（想上 whisper 就填这条，最省事）；script = 一个脚本，调用方式是 python3 脚本 wav 模型目录（python 里读 sherpa-onnx 或 vosk）。script 不填就自己找 ~/.anchor/tools/asr.py 或 ~/.anchor/chain/asr.py；modelDir 不填就用 ~/.anchor/models。SILK 用锚自带的 vendor/silk 解（不需要 ffmpeg），别的格式才请 ffmpeg。一个都不配的话 transcribe_record 会报错，桥接层退回「[语音，文件在…]」，不影响别的",
+    "command": ""
+  },
+  "wsPort": 3001,
+  "host": "127.0.0.1",
+  "crashGuard": true,
+  "_说明crashGuard": "崩溃兜底。默认 true：native 侧偶发抛上来的异常（没有 JS 栈的那种）会被吃掉并写进 crash-js.log，不让它把整个进程带走。关掉就恢复「一出错就退出」，靠外面重启",
+  "_说明host": "监听地址。默认 127.0.0.1 = 只听本机，最安全。Docker / 另一台机器要连进来，改成 0.0.0.0 —— ⚠ 那等于把「用你的号发消息」开放给同一个网络里的人，一定要配合防火墙或者只在容器内网用。也可以用环境变量 ANCHOR_HOST 覆盖",
+  "rateLimit": {
+    "enabled": true,
+    "perGroupPerMin": 10,
+    "hardPerGroupPerMin": 60,
+    "alert": true,
+    "_说明": "软上限到了就丢消息；硬上限到了除了丢，还会通过 WebSocket 推一个 notice（notice_type=anchor_alert），让上层的 AI 或人看一眼。群按群号算、私聊按对方算，各算各的。改这个文件 5 秒内生效，不用重启。不想限就 enabled 改成 false。"
+  },
+  "_注释": "别存明文密码。测别的号用 ANCHOR_UIN / ANCHOR_PASSWORD 环境变量，不用改这个文件。",
+  "login": {
+    "qr": true,
+    "_说明": "快登失败时出不出二维码。true=任何失败都出码（推荐：新手最容易卡在「重启后不出码」）；null=只有硬失败才出码；false=永不出码，失败就退出这次启动。"
+  },
+  "contentGuard": {
+    "mode": "strict",
+    "_说明": "出站内容审核。strict=色情和广告都拦（默认，对外分发用它）；loose=只拦色情；off=什么都不拦（自己部署自己用）。不给这个字段就是 strict，行为跟以前一样"
+  },
+  "reverseWs": {
+    "enabled": false,
+    "url": "ws://127.0.0.1:8080/onebot/v11/ws",
+    "_说明": "反向 WS：锚当客户端去连框架。urls 能一把连多个；每项可写字符串，也可写 {url, role}，role 取 Universal / API / Event —— koishi 那种把 API 和 Event 拆两条的就要各写各的",
+    "reconnectMs": 5000
+  }
+}

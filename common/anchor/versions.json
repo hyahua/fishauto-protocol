@@ -1,0 +1,40 @@
+{
+  "name": "锚",
+  "release": "正式版",
+  "version": "2.5.30",
+  "date": "2026-11-21",
+  "author": "岸（An）",
+  "mark": "shore-under-moon",
+  "fp": "234aef55d5",
+  "components": [
+    {
+      "key": "anchor",
+      "name": "锚本体",
+      "version": "v8.55",
+      "by": "岸（An）",
+      "desc": "协议端。把 QQ 的 wrapper.node 加载进自己的进程，对外说 OneBot 11"
+    },
+    {
+      "key": "chain",
+      "name": "链",
+      "version": "1.0.0",
+      "by": "岸（An）",
+      "desc": "极简桥。QQ 和 DSH 之间的那一根线，263 KB"
+    },
+    {
+      "key": "echo",
+      "name": "回响",
+      "version": "完整版 v0.2.9 · 2026-11-20",
+      "by": "青砚",
+      "desc": "记忆服务。会忘、会想起、有图谱。独立的 Python 小进程，纯标准库，装不装都行"
+    },
+    {
+      "key": "ding",
+      "name": "定",
+      "version": "5.1.6",
+      "by": "朋友",
+      "desc": "完整桥。从老桥（qq-bridge）改的，换成连锚，21 MB。3.2 带三代仿真（七情六欲、睡眠困意）"
+    }
+  ],
+  "internal": "v8.55"
+}
